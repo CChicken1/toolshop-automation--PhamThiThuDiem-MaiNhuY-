@@ -66,24 +66,17 @@ class HomePage(BasePage):
 
 
     def filter_by_category(self, category: str):
-        previous_names = self.product_names.all_inner_texts()
-
         category_checkbox = self.page.get_by_role(
             "checkbox", name=category, exact=True
         )
 
-        category_checkbox.check()
+        with self.page.expect_response(
+            lambda response: PRODUCT_LIST.search(response.url) is not None
+        ):
+            category_checkbox.check()
 
-        self.page.wait_for_function(
-            """previous => {
-                const names = Array.from(
-                    document.querySelectorAll('[data-test="product-name"]')
-                ).map(el => el.textContent.trim());
+        expect(category_checkbox).to_be_checked()
 
-                return names.length > 0 &&
-                    JSON.stringify(names) !== JSON.stringify(previous);
-            }""",
-            arg=previous_names
-        )
+        expect(self.product_names.first).to_be_visible()
 
         return self

@@ -97,6 +97,7 @@ def test_smoke_sort_products_by_price(page):
 
 
 @pytest.mark.smoke
+@pytest.mark.smoke
 def test_smoke_filter_hammer_category(page):
     """Goal: Check filtering products by Hammer category.
     Condition: Select the Hammer category.
@@ -106,11 +107,15 @@ def test_smoke_filter_hammer_category(page):
     home.filter_by_category("Hammer")
 
     expect(home.product_names.first).to_be_visible()
+
     product_names = home.product_names.all_inner_texts()
 
     assert len(product_names) > 0
+
     for name in product_names:
-        assert "hammer" in name.lower()
+        assert "hammer" in name.lower(), (
+            f"Product '{name}' does not belong to Hammer category"
+        )
 
 
 @pytest.mark.smoke
