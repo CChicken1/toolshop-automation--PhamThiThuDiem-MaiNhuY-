@@ -6,6 +6,16 @@ import pytest
 from conftest import new_email, register_user, strong_password  # noqa: F401  (you will need them)
 
 KEYWORDS = json.loads((Path(__file__).parents[2] / "data" / "search_keywords.json").read_text())
+pytestmark = [pytest.mark.api, pytest.mark.regression]
+
+# ---------------------------------------------------------------- B2.1
+@pytest.mark.smoke
+def test_status_endpoint_returns_toolshop(api):
+    """Goal: verify the Toolshop API status endpoint.
+    Expected: 200 and response identifies Toolshop."""
+    response = api.get("/status")
+    assert response.status == 200, response.text()
+    assert "toolshop" in response.text().lower(), response.text()
 
 # ---------------------------------------------------------------- B2.2
 @pytest.mark.api
