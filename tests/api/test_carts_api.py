@@ -1,11 +1,4 @@
 import pytest
-# ---------------------------------------------------------------- B2.6 your own fixture
-# TODO B2.6: write a fixture `new_cart` (in this file) that POSTs /carts and returns the id.
-@pytest.fixture
-def new_cart(api):
-    response = api.post("/carts")
-    assert response.status == 201, response.text()
-    return response.json()["id"]
 
 @pytest.mark.api
 @pytest.mark.smoke

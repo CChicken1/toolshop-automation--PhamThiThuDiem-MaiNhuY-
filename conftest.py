@@ -155,3 +155,10 @@ def logged_in_page(new_context, auth_state: str):
     """A page in its own fresh context, already logged in (pytest-playwright tracing still applies)."""
     context = new_context(storage_state=auth_state)
     return context.new_page()
+
+@pytest.fixture(scope="function")
+def new_cart(api):
+    """Create a fresh cart for each test."""
+    response = api.post("/carts")
+    assert response.status == 201, response.text()
+    return response.json()["id"]
